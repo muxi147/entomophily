@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜂翼传粉 - AI识别系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 案例展示样式（保持与原 ai-vision 一致） */
+        .case-section {
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        .case-desc {
+            text-align: center;
+            font-size: 15px;
+            color: var(--body-text);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .result-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .result-card-img {
+            overflow: hidden;
+        }
+        .result-card-img img {
+            width: 100%;
+            display: block;
+        }
+        .result-card-body {
+            padding: 20px;
+        }
+        .result-card-body h4 {
+            font-size: 16px;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+        .result-card-body p {
+            font-size: 13px;
+            color: var(--body-text);
+            line-height: 1.7;
+        }
+        @media (max-width: 768px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">蜂翼<span>传粉</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="product.html">产品介绍</a></li>
+                <li><a href="advantage.html">产品优势</a></li>
+                <li><a href="tech.html">技术壁垒</a></li>
+                <li><a href="ai-vision.html" class="active">AI识别</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="container">
+        <h1 class="page-title">AI授粉需求识别系统</h1>
+        <p class="sub-title">基于机器学习的智能植物授粉需求识别，优化授粉流程</p>
+
+        <!-- 仅保留案例应用 -->
+        <div class="case-section">
+            <h2 class="section-title">案例应用：缘毛太行花识别</h2>
+            <p class="case-desc">以无人机给缘毛太行花授粉为例，展示本系统的实际应用效果。通过多维度评估验证模型的可靠性与实用性。</p>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="result-card-img">
+                        <img src="images/image7.png" alt="ROC曲线">
+                    </div>
+                    <div class="result-card-body">
+                        <h4>ROC曲线分析</h4>
+                        <p>曲线下面积（AUC）为1.00，表明该模型整体区分能力优越，能够正确区分植物是否需要无人机授粉，达到理想分类效果。</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="result-card-img">
+                        <img src="images/image8.png" alt="混淆矩阵">
+                    </div>
+                    <div class="result-card-body">
+                        <h4>混淆矩阵</h4>
+                        <p>对角线数字为25和13，表明所有测试集中的图像都被正确分类，直观地展示了模型的准确性高达99%以上，几乎不存在误判。</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="result-card-img">
+                        <img src="images/image9.png" alt="预测可视化">
+                    </div>
+                    <div class="result-card-body">
+                        <h4>预测可视化</h4>
+                        <p>随机选择16个测试样本展示预测结果，用颜色区分预测准确性——绿色为正确，红色为错误，直观展示模型在实际运用中的效果显著。</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="result-card-img">
+                        <img src="images/image10.png" alt="PCA降维可视化">
+                    </div>
+                    <div class="result-card-body">
+                        <h4>PCA降维可视化</h4>
+                        <p>使用主成分分析(PCA)将高维特征降至二维可视化，直观展示特征空间中不同类别（缘毛太行花/其他）的分布情况，验证特征提取的有效性。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2026 蜂翼传粉 版权所有 | 天衍-T40 无人机精准授粉系统</p>
+    </footer>
+</body>
+</html>

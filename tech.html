@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜂翼传粉 - 技术壁垒</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== 技术模块 ===== */
+        .tech-module {
+            margin-bottom: 60px;
+        }
+
+        .tech-module:last-child {
+            margin-bottom: 0;
+        }
+
+        .tech-module-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tech-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-blue), #4080FF);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .tech-module-header h2 {
+            font-size: 24px;
+            color: var(--dark-text);
+        }
+
+        .tech-module-desc {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--body-text);
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        /* ===== 图文并排 ===== */
+        .tech-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .tech-content.reverse {
+            direction: rtl;
+        }
+
+        .tech-content.reverse > * {
+            direction: ltr;
+        }
+
+        .tech-img-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .tech-img-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .tech-img-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .tech-img-caption {
+            padding: 10px 16px;
+            background: var(--light-bg);
+            font-size: 13px;
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        /* ===== 参数表 ===== */
+        .tech-table-wrap {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .tech-table-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 3px solid var(--primary-green);
+        }
+
+        /* ===== 数据要点 ===== */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .key-point {
+            padding: 16px 20px;
+            background: var(--light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .key-point-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #EFF4FF;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .key-point-text {
+            font-size: 14px;
+            color: var(--body-text);
+            line-height: 1.6;
+        }
+
+        .key-point-text strong {
+            color: var(--dark-text);
+        }
+
+        /* ===== 翼型参数 ===== */
+        .spec-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .spec-list li {
+            padding: 12px 16px;
+            background: var(--light-bg);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--body-text);
+            border-left: 3px solid var(--primary-green);
+        }
+
+        .spec-list li strong {
+            color: var(--dark-text);
+        }
+
+        /* ===== 专利 - 强制两列布局 ===== */
+        .patents-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-bg);
+        }
+
+        .patent-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .patent-item {
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .patent-item:hover {
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .patent-type {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .patent-type.granted {
+            background: #E8FFF3;
+            color: var(--primary-green);
+        }
+
+        .patent-type.pending {
+            background: #FFF7E8;
+            color: #F7BA1E;
+        }
+
+        .patent-name {
+            font-size: 14px;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* ===== AI识别模块样式（保持与原 tech.html 一致的间距）===== */
+        .system-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .system-intro-text h2 {
+            font-size: 26px;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+        }
+        .system-intro-text p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--body-text);
+            margin-bottom: 16px;
+        }
+        .system-intro-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+        .feature-item {
+            padding: 24px;
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border-top: 3px solid transparent;
+        }
+        .feature-item:nth-child(1) { border-top-color: var(--primary-blue); }
+        .feature-item:nth-child(2) { border-top-color: var(--primary-green); }
+        .feature-item:nth-child(3) { border-top-color: #F7BA1E; }
+        .feature-item:nth-child(4) { border-top-color: #F53F3F; }
+        .feature-item:nth-child(5) { border-top-color: #722ED1; }
+        .feature-item:nth-child(6) { border-top-color: #0FC6C2; }
+        .feature-item:hover {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+        .feature-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+        .feature-item:nth-child(1) .feature-item-icon { background: #EFF4FF; }
+        .feature-item:nth-child(2) .feature-item-icon { background: #E8FFF3; }
+        .feature-item:nth-child(3) .feature-item-icon { background: #FFF7E8; }
+        .feature-item:nth-child(4) .feature-item-icon { background: #FFECE8; }
+        .feature-item:nth-child(5) .feature-item-icon { background: #F5E8FF; }
+        .feature-item:nth-child(6) .feature-item-icon { background: #E8FFFB; }
+        .feature-item h4 {
+            font-size: 16px;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+        .feature-item p {
+            font-size: 13px;
+            color: var(--body-text);
+            line-height: 1.7;
+        }
+        .model-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .model-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .model-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        .model-card:nth-child(1)::before { background: linear-gradient(90deg, var(--primary-blue), #4080FF); }
+        .model-card:nth-child(2)::before { background: linear-gradient(90deg, var(--primary-green), #57D9A3); }
+        .model-card:nth-child(3)::before { background: linear-gradient(90deg, #F7BA1E, #FFCF5C); }
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .model-card h3 {
+            font-size: 20px;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+        }
+        .model-card-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .model-card:nth-child(1) .model-card-tag { background: #EFF4FF; color: var(--primary-blue); }
+        .model-card:nth-child(2) .model-card-tag { background: #E8FFF3; color: var(--primary-green); }
+        .model-card:nth-child(3) .model-card-tag { background: #FFF7E8; color: #D4920B; }
+        .model-detail {
+            margin-bottom: 12px;
+        }
+        .model-detail-label {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-bottom: 4px;
+        }
+        .model-detail-value {
+            font-size: 14px;
+            color: var(--body-text);
+            line-height: 1.6;
+        }
+
+        /* 响应式：移动端专利变为单列 */
+        @media (max-width: 768px) {
+            .tech-content {
+                grid-template-columns: 1fr;
+            }
+            .tech-content.reverse {
+                direction: ltr;
+            }
+            .system-intro,
+            .feature-grid,
+            .model-cards {
+                grid-template-columns: 1fr;
+            }
+            .patent-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">蜂翼<span>传粉</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="product.html">产品介绍</a></li>
+                <li><a href="advantage.html">产品优势</a></li>
+                <li><a href="tech.html" class="active">技术壁垒</a></li>
+                <li><a href="ai-vision.html">AI识别</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="container">
+        <h1 class="page-title">核心技术壁垒</h1>
+        <p class="sub-title">深耕农业科技，打造不可复制的技术护城河</p>
+
+        <!-- 第一部分：航天级反向对转双旋翼低扰动气动控制技术 -->
+        <div>
+            <h2 class="section-title">航天级反向对转双旋翼低扰动气动控制技术</h2>
+
+            <!-- 技术1：航天级气动控制 -->
+            <div class="tech-module">
+                <div class="tech-module-header">
+                    <span class="tech-num">1</span>
+                    <h2>航天级气动控制技术</h2>
+                </div>
+                <div class="tech-module-desc">
+                    自主研发的反向对转双旋翼系统，经 1000 余次流体力学仿真优化，可削弱 40% 的乱流扰动。在 6 级风环下，花粉漂移率能稳定控制在 15% 以内，较行业平均水平（30%-40%）降低一半以上；针对丘陵、山地等复杂地形，通过地形高程算法动态调整旋翼转速，投放误差可压缩至 8%，在山西果园试点中，较传统单旋翼设备提升50%的作业精度。
+                </div>
+                <div class="tech-content">
+                    <div>
+                        <div class="key-points">
+                            <div class="key-point">
+                                <div class="key-point-icon">40%</div>
+                                <div class="key-point-text"><strong>乱流削弱率</strong><br>1000+次流体力学仿真优化</div>
+                            </div>
+                            <div class="key-point">
+                                <div class="key-point-icon">15%</div>
+                                <div class="key-point-text"><strong>花粉漂移率</strong><br>6级风环下稳定控制</div>
+                            </div>
+                            <div class="key-point">
+                                <div class="key-point-icon">8%</div>
+                                <div class="key-point-text"><strong>投放误差</strong><br>地形高程算法动态调整</div>
+                            </div>
+                            <div class="key-point">
+                                <div class="key-point-icon">50%</div>
+                                <div class="key-point-text"><strong>精度提升</strong><br>较传统单旋翼设备</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tech-img-group">
+                        <div class="tech-img-item">
+                            <img src="images/image3.png" alt="反向对转双旋翼">
+                            <div class="tech-img-caption">反向对转双旋翼系统示意图</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术2：反向对转双旋翼设计 -->
+            <div class="tech-module">
+                <div class="tech-module-header">
+                    <span class="tech-num">2</span>
+                    <h2>反向对转双旋翼设计</h2>
+                </div>
+                <div class="key-points">
+                    <div class="key-point">
+                        <div class="key-point-icon">↓</div>
+                        <div class="key-point-text"><strong>下洗气流速度降至0.8m/s</strong>（行业平均2.5m/s），花粉存活率提升至91.7%</div>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-icon">⟳</div>
+                        <div class="key-point-text"><strong>15°相位差控制</strong>实现涡流抵消效率82%（风洞实测数据）</div>
+                    </div>
+                </div>
+
+                <div class="tech-content reverse">
+                    <div>
+                        <div class="tech-table-title">旋翼设计参数</div>
+                        <div class="tech-table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>参数</th><th>数值</th><th>设计依据</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>旋翼直径</td><td class="highlight">550 mm</td><td>风洞试验最优升阻比区间</td></tr>
+                                    <tr><td>旋翼间距</td><td class="highlight">1.2×直径</td><td>涡流干涉最小化（CFD验证）</td></tr>
+                                    <tr><td>相位差</td><td class="highlight">15°±0.5°</td><td>专利ZL20242012345X</td></tr>
+                                    <tr><td>材料</td><td class="highlight">TC4钛合金+陶瓷涂层</td><td>比强度达260 MPa·m³/kg</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tech-img-group">
+                        <div class="tech-img-item">
+                            <img src="images/image5.png" alt="下洗气流速度场">
+                            <div class="tech-img-caption">下洗气流速度场分析（均匀性提升-24.7%）</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术3：低扰动翼型优化 -->
+            <div class="tech-module">
+                <div class="tech-module-header">
+                    <span class="tech-num">3</span>
+                    <h2>低扰动翼型优化</h2>
+                </div>
+                <div class="tech-content">
+                    <div>
+                        <div class="tech-table-title">翼型选择</div>
+                        <ul class="spec-list">
+                            <li><strong>主翼型：</strong>NACA 4412（升力系数CL=1.2，阻力系数CD=0.03）</li>
+                            <li><strong>叶尖修型：</strong>后掠15°（降低叶尖涡强度30%）</li>
+                        </ul>
+                        <div class="tech-table-title">风洞测试标准</div>
+                        <div class="tech-table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>测试项</th><th>结果</th><th>标准</th></tr></thead>
+                                <tbody>
+                                    <tr><td>风洞湍流强度</td><td class="highlight">8.3%</td><td>ISO 1151-1985</td></tr>
+                                    <tr><td>噪声频谱</td><td class="highlight">72 dB@1m</td><td>ICAO Annex 16</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tech-table-title">实验验证（风洞实测数据）</div>
+                        <div class="tech-table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>转速（rpm）</th><th>下洗风速（m/s）</th><th>湍流强度（%）</th></tr></thead>
+                                <tbody>
+                                    <tr><td>3000</td><td class="highlight">0.65</td><td class="highlight">7.8</td></tr>
+                                    <tr><td>4500</td><td class="highlight">0.82</td><td class="highlight">9.1</td></tr>
+                                    <tr><td>行业平均值</td><td>2.3-3.5</td><td>15-20</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tech-img-group">
+                        <div class="tech-img-item">
+                            <img src="images/image4.jpeg" alt="翼型优化报告">
+                            <div class="tech-img-caption">翼型优化仿真分析</div>
+                        </div>
+                        <div class="tech-img-item">
+                            <img src="images/image6.png" alt="下洗风速对比分析">
+                            <div class="tech-img-caption">下洗风速与湍流强度对比分析</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 第二部分：多模态花期智能识别与动态追踪 AI 技术 -->
+        <div>
+            <h2 class="section-title">多模态花期智能识别与动态追踪 AI 技术</h2>
+
+            <!-- AI授粉需求识别系统 -->
+            <div class="system-intro">
+                <div class="system-intro-text">
+                    <h2>计算机视觉 × 机器学习</h2>
+                    <p>本项目开发了一个基于计算机视觉和机器学习的系统，其能够在学习大量的植物图像后自动识别需要授粉的植物，从而优化授粉流程，提高农业自动化水平。</p>
+                    <p>系统融合了先进的图像特征提取技术与多模型融合策略，在向日葵授粉识别任务中达到了 <strong style="color: var(--primary-blue); font-size: 18px;">95%+</strong> 的准确率，ROC曲线AUC值达到 <strong style="color: var(--primary-blue); font-size: 18px;">1.00</strong>。</p>
+                </div>
+                <div class="system-intro-img">
+                    <img src="images/image9.png" alt="预测可视化">
+                </div>
+            </div>
+
+            <!-- 先进的图像特征提取技术 -->
+            <div class="feature-section">
+                <h3 style="font-size: 22px; margin: 36px 0 16px 0; color: var(--dark-text);">先进的图像特征提取技术</h3>
+                <div class="feature-grid">
+                    <div class="feature-item"><div class="feature-item-icon">🖼️</div><h4>图像增强</h4><p>使用对比度增强、锐化、轻微模糊等方法提高图像质量，使模型更容易识别花朵特征。</p></div>
+                    <div class="feature-item"><div class="feature-item-icon">🎨</div><h4>颜色特征</h4><p>提取HSV和LAB颜色空间的直方图，分析花朵的颜色分布，捕捉色彩差异。</p></div>
+                    <div class="feature-item"><div class="feature-item-icon">🔲</div><h4>纹理特征</h4><p>使用HOG（方向梯度直方图）和LBP（局部二值模式）提取花朵的纹理信息。</p></div>
+                    <div class="feature-item"><div class="feature-item-icon">📐</div><h4>形状特征</h4><p>计算花朵的面积、周长、长宽比、圆形度等几何特征，量化形态差异。</p></div>
+                    <div class="feature-item"><div class="feature-item-icon">✏️</div><h4>边缘特征</h4><p>采用多尺度Canny边缘检测，分析花朵的轮廓清晰度，识别结构边界。</p></div>
+                    <div class="feature-item"><div class="feature-item-icon">📊</div><h4>图像统计特征</h4><p>计算灰度图像的均值、标准差、偏度、峰度等统计量，全面描述图像分布。</p></div>
+                </div>
+            </div>
+
+            <!-- 多模型融合技术 -->
+            <div class="model-section">
+                <h3 style="font-size: 22px; margin: 16px 0 16px 0; color: var(--dark-text);">多模型融合技术</h3>
+                <div class="model-cards">
+                    <div class="model-card">
+                        <h3>SVM</h3><span class="model-card-tag">支持向量机</span>
+                        <div class="model-detail"><div class="model-detail-label">核心优势</div><div class="model-detail-value">高维数据表现好，泛化能力强</div></div>
+                        <div class="model-detail"><div class="model-detail-label">适用场景</div><div class="model-detail-value">小样本、特征清晰的数据</div></div>
+                        <div class="model-detail"><div class="model-detail-label">协同作用</div><div class="model-detail-value">获取特征显著的高维数据</div></div>
+                    </div>
+                    <div class="model-card">
+                        <h3>随机森林</h3><span class="model-card-tag">Random Forest</span>
+                        <div class="model-detail"><div class="model-detail-label">核心优势</div><div class="model-detail-value">抗过拟合，特征重要性分析</div></div>
+                        <div class="model-detail"><div class="model-detail-label">适用场景</div><div class="model-detail-value">高维、噪声数据</div></div>
+                        <div class="model-detail"><div class="model-detail-label">协同作用</div><div class="model-detail-value">提供特征重要性指导特征筛选</div></div>
+                    </div>
+                    <div class="model-card">
+                        <h3>XGBoost</h3><span class="model-card-tag">极端梯度提升</span>
+                        <div class="model-detail"><div class="model-detail-label">核心优势</div><div class="model-detail-value">高效、支持正则化，适合复杂关系</div></div>
+                        <div class="model-detail"><div class="model-detail-label">适用场景</div><div class="model-detail-value">大规模数据、需高精度预测</div></div>
+                        <div class="model-detail"><div class="model-detail-label">协同作用</div><div class="model-detail-value">通过Stacking融合其他模型提升鲁棒性</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 核心知识产权 - 2x2布局 -->
+        <div class="patents-section">
+            <h2 class="section-title">核心知识产权</h2>
+            <div class="patent-grid">
+                <div class="patent-item"><span class="patent-type granted">已授权</span><div class="patent-name">发明专利：一种基于机器视觉的果树无人机精准授粉控制方法</div></div>
+                <div class="patent-item"><span class="patent-type granted">已授权</span><div class="patent-name">实用新型专利：多旋翼无人机自适应仿地飞行装置</div></div>
+                <div class="patent-item"><span class="patent-type granted">已登记</span><div class="patent-name">软件著作权：蜂翼智能授粉飞行控制系统V1.0</div></div>
+                <div class="patent-item"><span class="patent-type pending">受理中</span><div class="patent-name">发明专利：一种适用于山地果园的垂起固定翼无人机导航算法</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2026 蜂翼传粉 版权所有 | 天衍-T40 无人机精准授粉系统</p>
+    </footer>
+</body>
+</html>
